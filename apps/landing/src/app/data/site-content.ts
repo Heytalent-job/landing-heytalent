@@ -36,9 +36,14 @@ export const NAV_LINKS: NavLink[] = [
 
 export const HERO = {
   eyebrow: 'Networking + Empleo',
-  title: 'Hey Talent: tu red para conseguir el trabajo que quieres',
+  /** Dos renglones fijos, como en el diseño: el corte va siempre tras "hacia". */
+  titleLines: ['Avanza hacia', 'tu próximo empleo'],
   subtitle:
-    'Prácticas, part time, full time y remoto en un solo lugar. Crea tu perfil, arma tu CV y conecta con empresas que buscan talento como el tuyo.',
+    'Conecta con oportunidades laborales, talleres y personas que te acompañan a dar el siguiente paso.',
+  primaryCta: 'Unirme a la comunidad',
+  secondaryCta: 'Conoce más',
+  image: 'images/hero-comunidad.webp',
+  imageAlt: 'Comunidad Hey Talent reunida en un evento al aire libre con globos morados',
 } as const;
 
 export const ABOUT = {
@@ -55,19 +60,19 @@ export const ABOUT_STATS: Stat[] = [
 
 export const ABOUT_CARDS: PhotoCard[] = [
   {
-    image: 'images/comunidad-taller.webp',
+    image: 'images/formacion-practica.webp',
     title: 'Formación práctica',
     description: 'Programas alineados al nuevo panorama laboral para fortalecer tu empleabilidad.',
   },
   {
-    image: 'images/mentoria-cv.webp',
-    title: 'Mentorías y asesorías',
-    description: 'Acompañamiento personalizado en CV, entrevistas y plan de carrera.',
+    image: 'images/preparate-destacar.webp',
+    title: 'Prepárate para destacar',
+    description: 'Formación práctica y orientación en CV, entrevistas y desarrollo profesional.',
   },
   {
-    image: 'images/networking-evento.webp',
-    title: 'Marca personal',
-    description: 'Eventos y comunidad para hacerte visible y potenciar tu presencia profesional.',
+    image: 'images/conecta-comunidad.webp',
+    title: 'Conecta con tu comunidad',
+    description: 'Eventos, networking y nuevas conexiones para crecer junto a otros talentos.',
   },
 ];
 

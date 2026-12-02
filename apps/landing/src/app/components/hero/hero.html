@@ -1,58 +1,50 @@
-<section class="hero-custom">
-  <!-- Burbujas 3D con reflejo estilo Hey Talent -->
-  <div class="bubble-glass bubble--left-top" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--left-mid" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--left-bot" aria-hidden="true"></div>
+<section class="hero" aria-labelledby="hero-title">
+  <!-- Halos de fondo: decorativos -->
+  <div class="hero__glow hero__glow--orb" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--dot" aria-hidden="true"></div>
 
-  <div class="bubble-glass bubble--right-top" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--right-mid" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--right-bot" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <span class="hero__eyebrow">{{ hero.eyebrow }}</span>
 
-  <div class="bubble-glass bubble--center-top" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--center-mid" aria-hidden="true"></div>
-  <div class="bubble-glass bubble--bottom-subtle" aria-hidden="true"></div>
+      <h1 id="hero-title" class="hero__title">
+        <!-- El espacio final separa los renglones en el texto plano (lectores de pantalla, buscadores). -->
+        @for (line of hero.titleLines; track line) {
+          <span class="hero__title-line">{{ line }} </span>
+        }
+      </h1>
 
-  <div class="container hero-content">
-    <!-- Badge -->
-    <span class="hero__eyebrow">{{ hero.eyebrow }}</span>
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
 
-    <!-- Título con "Hey Talent" resaltado -->
-    <h1 class="hero__title">
-      <span class="highlight-brand">Hey Talent:</span> tu red para conseguir el trabajo que quieres
-    </h1>
+      <div class="hero__actions">
+        <a
+          class="hero__btn hero__btn--primary"
+          [href]="contact.whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="external-link" />
+          {{ hero.primaryCta }}
+        </a>
 
-    <p class="hero__subtitle">{{ hero.subtitle }}</p>
-
-
-    <!-- Mosaico / Galería de Fotos -->
-    <div class="hero-stage">
-      <!-- Mosaico de tarjetas -->
-      <div class="stage-mosaic">
-        <!-- Tarjeta 1: Logo Hey Talent -->
-        <div class="mosaic-card card--logo shadow-soft">
-          <img [src]="brand.logo" [alt]="'Logo de ' + brand.name" />
-        </div>
-
-        <!-- Tarjeta 2: Foto equipo izquierda (con extensión agregada) -->
-        <div class="mosaic-card card--pic-1 shadow-soft">
-          <img src="images/coe_evento_talent.jpg" alt="Talento trabajando" />
-        </div>
-
-        <!-- Tarjeta 3: Foto central principal -->
-        <div class="mosaic-card card--pic-main shadow-soft">
-          <img src="images/hey_talent_integración.jpg" alt="Comunidad Hey Talent" />
-        </div>
-
-        <!-- Tarjeta 4: Foto personas derecha (con extensión agregada) -->
-        <div class="mosaic-card card--pic-2 shadow-soft">
-          <img src="images/comunidad-taller.jpg" alt="Equipo tech" />
-        </div>
-
-        <!-- Tarjeta 5: Foto complementaria -->
-        <div class="mosaic-card card--pic-3 shadow-soft">
-          <img src="images/networking-evento.jpg" alt="Estudiantes tech" />
-        </div>
+        <a class="hero__btn hero__btn--outline" href="#nosotros">
+          <app-icon name="arrow-down" />
+          {{ hero.secondaryCta }}
+        </a>
       </div>
+    </div>
+
+    <div class="hero__media">
+      <!-- Imagen LCP: sin `lazy` y con prioridad alta -->
+      <img
+        class="hero__image"
+        [src]="hero.image"
+        [alt]="hero.imageAlt"
+        width="1200"
+        height="1120"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
   </div>
 </section>

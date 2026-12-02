@@ -131,10 +131,6 @@
 
 /* Responsive móvil */
 @media (max-width: 639px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .about__actions {
     flex-direction: column;
   }
@@ -152,6 +148,10 @@
   .pcard {
     width: 100%;
     max-width: 560px;
+  }
+
+  .pcard__image {
+    height: 9rem;
   }
 }
 

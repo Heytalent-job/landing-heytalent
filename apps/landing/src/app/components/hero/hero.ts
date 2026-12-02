@@ -1,13 +1,15 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { BRAND, HERO } from '../../data/site-content';
+import { Icon } from '@heytalent/ui';
+import { CONTACT, HERO } from '../../data/site-content';
 
 @Component({
   selector: 'app-hero',
+  imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
 export class Hero {
-  protected readonly brand = BRAND;
   protected readonly hero = HERO;
+  protected readonly contact = CONTACT;
 }

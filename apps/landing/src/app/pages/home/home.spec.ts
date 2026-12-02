@@ -20,7 +20,7 @@ describe('Home', () => {
     const fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
     const h1 = fixture.nativeElement.querySelector('h1') as HTMLElement;
-    expect(h1.textContent).toContain('Hey Talent: tu red para conseguir el trabajo que quieres');
+    expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe('Avanza hacia tu próximo empleo');
   });
 
   it('should not render the header or footer (the shell owns them)', () => {
